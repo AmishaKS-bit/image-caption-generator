@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CaptionCraft — AI Image Captioning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">CaptionCraft</span>
+    </div>
+    <p class="tagline">BLIP + Claude · Visual Intelligence</p>
+  </header>
+
+  <main class="main">
+
+    <!-- Upload Zone -->
+    <section class="upload-section">
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-inner">
+          <div class="upload-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36H40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-title">Drop your image here</p>
+          <p class="upload-sub">PNG, JPG, WebP · up to 16 MB</p>
+          <button class="btn-upload" id="browseBtn">Browse files</button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+      </div>
+
+      <!-- Preview -->
+      <div class="preview-container" id="previewContainer" style="display:none">
+        <div class="preview-frame">
+          <img id="previewImg" src="" alt="Uploaded preview" />
+          <button class="btn-remove" id="removeBtn" title="Remove image">✕</button>
+        </div>
+        <p class="preview-label" id="previewLabel"></p>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls-section">
+      <div class="style-group">
+        <label class="group-label">Caption Style</label>
+        <div class="style-pills">
+          <button class="pill" data-style="">Auto</button>
+          <button class="pill" data-style="linkedin">
+            <span class="pill-icon">💼</span> LinkedIn
+          </button>
+          <button class="pill" data-style="instagram">
+            <span class="pill-icon">📸</span> Instagram
+          </button>
+          <button class="pill" data-style="funny">
+            <span class="pill-icon">😄</span> Funny
+          </button>
+          <button class="pill" data-style="poetic">
+            <span class="pill-icon">🌿</span> Poetic
+          </button>
+          <button class="pill" data-style="minimal">
+            <span class="pill-icon">◻</span> Minimal
+          </button>
+          <button class="pill" data-style="news">
+            <span class="pill-icon">📰</span> News
+          </button>
+        </div>
+      </div>
+
+      <div class="prompt-group">
+        <label class="group-label" for="customPrompt">Custom Instructions <span class="optional">(optional)</span></label>
+        <textarea
+          id="customPrompt"
+          class="prompt-input"
+          rows="2"
+          placeholder="e.g. Focus on the mood. Mention the golden hour lighting..."
+        ></textarea>
+      </div>
+
+      <button class="btn-generate" id="generateBtn" disabled>
+        <span class="btn-text">Generate Caption</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </section>
+
+    <!-- Output -->
+    <section class="output-section" id="outputSection" style="display:none">
+      <div class="output-card">
+        <div class="output-header">
+          <span class="output-tag">Generated Caption</span>
+          <button class="btn-copy" id="copyBtn" title="Copy to clipboard">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            Copy
+          </button>
+        </div>
+        <p class="output-text" id="outputText"></p>
+
+        <details class="raw-details">
+          <summary>View BLIP raw description</summary>
+          <p class="raw-text" id="rawText"></p>
+        </details>
+      </div>
+
+      <div class="output-actions">
+        <button class="btn-regenerate" id="regenerateBtn">↺ Regenerate</button>
+        <button class="btn-new" id="newBtn">+ New Image</button>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none">
+      <div class="loading-box">
+        <div class="loading-bars">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="loading-step" id="loadingStep">Analyzing image…</p>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div class="error-toast" id="errorToast" style="display:none">
+      <span class="error-icon">⚠</span>
+      <span class="error-msg" id="errorMsg"></span>
+      <button class="toast-close" onclick="hideError()">✕</button>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>Powered by <strong>BLIP</strong> (Salesforce) &amp; <strong>Claude</strong> (Anthropic)</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
